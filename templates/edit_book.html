@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit Book</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #e8f4ff;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #003366;
+        }
+
+        form {
+            width: 450px;
+            max-width: 95%;
+            margin: 30px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #003366;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            background-color: #003366;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0066cc;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #003366;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <h1>✏️ Edit Book</h1>
+
+
+    <form method="POST">
+
+        <label>
+            Book Title
+        </label>
+
+        <input
+            type="text"
+            name="title"
+            value="{{ book[1] }}"
+            required
+        >
+
+
+        <label>
+            Author
+        </label>
+
+        <input
+            type="text"
+            name="author"
+            value="{{ book[2] }}"
+            required
+        >
+
+
+        <label>
+            Category
+        </label>
+
+        <input
+            type="text"
+            name="category"
+            value="{{ book[3] }}"
+            required
+        >
+
+
+        <label>
+            Quantity
+        </label>
+
+        <input
+            type="number"
+            name="quantity"
+            value="{{ book[4] }}"
+            min="1"
+            required
+        >
+
+
+        <label>
+            Location
+        </label>
+
+        <input
+            type="text"
+            name="location"
+            value="{{ book[5] }}"
+            required
+        >
+
+
+        <button type="submit">
+            Update Book
+        </button>
+
+
+        <a
+            class="back"
+            href="/books"
+        >
+            Back to Books
+        </a>
+
+    </form>
+
+
+</body>
+
+</html>

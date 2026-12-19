@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Library Books</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #e8f4ff;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 95%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        th {
+            background-color: #003366;
+            color: white;
+            padding: 14px;
+            border: 1px solid #002244;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #b8cce0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f8ff;
+        }
+
+        tr:hover {
+            background-color: #d6ebff;
+        }
+
+        /* Edit Button */
+
+        .edit-button {
+            background-color: #0066cc;
+            color: white;
+            padding: 7px 14px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .edit-button:hover {
+            background-color: #004c99;
+        }
+
+        /* Delete Button */
+
+        .delete-button {
+            background-color: #cc0000;
+            color: white;
+            padding: 7px 14px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .delete-button:hover {
+            background-color: #990000;
+        }
+
+        /* Back Button */
+
+        .back-button {
+            display: block;
+            width: 150px;
+            margin: 30px auto;
+            text-align: center;
+            padding: 10px;
+            background-color: #003366;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-button:hover {
+            background-color: #0055a5;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <h1>📚 Library Books</h1>
+
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Title</th>
+
+            <th>Author</th>
+
+            <th>Category</th>
+
+            <th>Quantity</th>
+
+            <th>Location</th>
+
+            <th>Edit</th>
+
+            <th>Delete</th>
+
+        </tr>
+
+
+        {% for book in books %}
+
+        <tr>
+
+            <!-- Display ID as 1, 2, 3, 4... -->
+
+            <td>
+                {{ loop.index }}
+            </td>
+
+
+            <!-- Book Title -->
+
+            <td>
+                {{ book[1] }}
+            </td>
+
+
+            <!-- Author -->
+
+            <td>
+                {{ book[2] }}
+            </td>
+
+
+            <!-- Category -->
+
+            <td>
+                {{ book[3] }}
+            </td>
+
+
+            <!-- Quantity -->
+
+            <td>
+                {{ book[4] }}
+            </td>
+
+
+            <!-- Location -->
+
+            <td>
+                {{ book[5] }}
+            </td>
+
+
+            <!-- EDIT -->
+
+            <td>
+
+                <a
+                    class="edit-button"
+                    href="/edit/{{ book[0] }}"
+                >
+                    Edit
+                </a>
+
+            </td>
+
+
+            <!-- DELETE -->
+
+            <td>
+
+                <a
+                    class="delete-button"
+                    href="/delete/{{ book[0] }}"
+                    onclick="return confirm('Are you sure you want to delete this book?');"
+                >
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    <a
+        class="back-button"
+        href="/"
+    >
+        Back to Home
+    </a>
+
+
+</body>
+
+</html>

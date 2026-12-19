@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<h1>
+</h1>    <title>       SVPCET
+    Library Management System with QRcode </title></h1>
+
+    <style>
+        body{
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: rgb(209, 59, 186);
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        a {
+            display: inline-block;
+            background-color: darkblue;
+            color: white;
+            padding: 12px 25px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        a:hover {
+            background-color: navy;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Library Management System with QRcode</h2>
+
+    <a href="/add">Add Book</a>
+    <a href="/books">View Books</a>
+    <a href="/search">Search Book</a>
+
+</body>
+</html>
+{% for book in books %}
+<tr>
+  <td>{{ book.id }}</td>
+  <td>{{ book.title }}</td>
+  <td>{{ book.author }}</td>
+
+  <!--  IDHA INGA PODU - kadasi td ku aprom, </tr> ku munnadi -->
+    <td>
+  <img src="/static/qrcodes/{{ book.id }}.png" width="80" height="80">
+  <br>
+  <a href="/generate_qr/{{ book.id }}">Generate QR</a>
+</td>
+  <td>
+    <img src="/static/qrcodes/{{ book.id }}.png" width="80" height="80">
+    <br>
+    <a href="/generate_qr/{{ book.id }}">Generate QR</a>
+  </td>
+
+</tr>
+{% endfor %}
